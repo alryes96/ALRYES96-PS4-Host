@@ -6,6 +6,37 @@
 <meta name="theme-color" content="#050914">
 <title>ALRYES96 | PS4 GoldHEN HOST</title>
 <link rel="stylesheet" href="../style.css">
+<style id="alryes96-elysium-effects">
+/* ALRYES96 adaptation of the supplied ElysiumNet visual effects. UI only. */
+.alryes96-fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.64}
+.site-header,.page-main,#alryes96-host-contact,.site-footer{position:relative;z-index:1}
+.site-header{animation:alryes96-rise .75s cubic-bezier(.2,.8,.2,1) both}
+.eyebrow{animation:alryes96-rise .7s .08s cubic-bezier(.2,.8,.2,1) both}
+.hero-title{animation:alryes96-rise .82s .14s cubic-bezier(.2,.8,.2,1) both}
+.hero-subtitle{animation:alryes96-rise .82s .22s cubic-bezier(.2,.8,.2,1) both}
+.host-panel{position:relative;isolation:isolate;overflow:hidden;animation:alryes96-rise .9s .3s cubic-bezier(.2,.8,.2,1) both}
+.host-panel>*{position:relative;z-index:1}
+.alryes96-hud:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(var(--cyan),var(--cyan)) top left/24px 2px,linear-gradient(var(--cyan),var(--cyan)) top left/2px 24px,linear-gradient(var(--blue),var(--blue)) top right/24px 2px,linear-gradient(var(--blue),var(--blue)) top right/2px 24px,linear-gradient(var(--blue),var(--blue)) bottom left/24px 2px,linear-gradient(var(--blue),var(--blue)) bottom left/2px 24px,linear-gradient(var(--cyan),var(--cyan)) bottom right/24px 2px,linear-gradient(var(--cyan),var(--cyan)) bottom right/2px 24px;background-repeat:no-repeat;filter:drop-shadow(0 0 7px rgba(25,216,255,.48))}
+.alryes96-scan:after{content:"";position:absolute;left:0;right:0;top:-35%;height:30%;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(25,216,255,.11),rgba(20,141,255,.04),transparent);animation:alryes96-scan 6.5s linear infinite}
+.hero-title .alryes96-glitch-word{position:relative;display:inline-block;color:#58c9ff;background:linear-gradient(100deg,#168dff,#19d8ff,#8ee8ff,#168dff);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:alryes96-sheen 7s linear infinite}
+.alryes96-glitch-word:before,.alryes96-glitch-word:after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;-webkit-text-fill-color:#19d8ff;color:#19d8ff;opacity:0}
+.alryes96-glitch-word:before{clip-path:inset(0 0 58% 0);animation:alryes96-glitch 8s steps(1) infinite}
+.alryes96-glitch-word:after{clip-path:inset(55% 0 0 0);color:#148dff;-webkit-text-fill-color:#148dff;animation:alryes96-glitch 8s steps(1) infinite .13s}
+.brand-pill{box-shadow:0 0 18px rgba(20,141,255,.14);animation:alryes96-pill 3.8s ease-in-out infinite}
+.alryes-host-contact{position:relative;z-index:1;animation:alryes96-rise .85s .38s cubic-bezier(.2,.8,.2,1) both}
+.alryes-host-contact-card{position:relative;overflow:hidden}
+.alryes-host-contact-card:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,rgba(95,203,255,.16) 50%,transparent 72%);transform:translateX(-125%);transition:transform .75s ease}
+.alryes-host-contact-card:hover:after{transform:translateX(125%)}
+.alryes-host-contact-card>*{position:relative;z-index:1}
+.site-footer{animation:alryes96-rise .8s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes alryes96-rise{from{opacity:0;transform:translateY(13px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes alryes96-scan{to{top:135%}}
+@keyframes alryes96-sheen{to{background-position:240% 0}}
+@keyframes alryes96-glitch{0%,92%,100%{opacity:0}93%{opacity:.8;transform:translate(2px,-1px)}94%{opacity:.5;transform:translate(-2px,1px)}95%{opacity:0}}
+@keyframes alryes96-pill{0%,100%{box-shadow:0 0 12px rgba(20,141,255,.12)}50%{box-shadow:0 0 22px rgba(25,216,255,.28)}}
+@media(prefers-reduced-motion:reduce){.alryes96-fx{display:none!important}.site-header,.eyebrow,.hero-title,.hero-subtitle,.host-panel,.alryes-host-contact,.site-footer{animation:none!important}.alryes96-glitch-word,.alryes96-glitch-word:before,.alryes96-glitch-word:after,.alryes96-scan:after,.brand-pill{animation:none!important}}
+@media(max-width:680px){.alryes96-fx{opacity:.42}.alryes96-hud:before{opacity:.72}}
+</style>
 <style id="alryes96-host-contact-style">
 .alryes-host-contact{width:min(calc(100% - 32px),980px);margin:30px auto 28px;padding:24px;border:1px solid rgba(67,160,255,.34);border-radius:22px;background:linear-gradient(135deg,rgba(9,15,25,.97),rgba(12,24,40,.95));box-shadow:0 18px 48px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .alryes-host-contact-head{text-align:center;margin:0 auto 18px}
@@ -29,6 +60,7 @@
 </style>
 </head>
 <body class="host-page">
+<canvas id="alryes96-fx" class="alryes96-fx" aria-hidden="true"></canvas>
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -124,7 +156,7 @@ if (!isPS4) {
     }
 }
 </script>
-<header class="site-header">
+<header class="site-header alryes96-reveal">
   <div class="brand-lockup">
     <img class="brandmark" src="../logo-alryes96.jpg" alt="شعار مكتب آلريس">
     <div><p class="brand-title">مكتب آلريس للألعاب والأجهزة الإلكترونية</p><p class="brand-subtitle">ALRYES96 · PS4 HOST PORTAL</p></div>
@@ -132,10 +164,10 @@ if (!isPS4) {
   <span class="brand-pill"><i></i> بوابة مسارات PS4</span>
 </header>
 <main class="page-main">
-  <div class="eyebrow"><i></i> PLAYSTATION 4 · FIRMWARE HOST</div>
-  <h1 class="hero-title"><span>ALRYES</span> PS4 HOST</h1>
-  <p class="hero-subtitle">جاري تجهيز الجلبريك تلقائياً لجهازك</p>
-  <section class="host-panel">
+  <div class="eyebrow alryes96-reveal"><i></i> PLAYSTATION 4 · FIRMWARE HOST</div>
+  <h1 class="hero-title"><span class="alryes96-glitch-word" data-text="ALRYES">ALRYES</span> PS4 HOST</h1>
+  <p class="hero-subtitle alryes96-reveal">جاري تجهيز الجلبريك تلقائياً لجهازك</p>
+  <section class="host-panel alryes96-hud alryes96-scan">
     <div class="panel-head"><strong>حالة الجهاز</strong><span>FIRMWARE CHECK / AUTO START</span></div>
     <div class="status-card" id="status-card">
       <div class="status-icon" id="activity-icon"><span class="spin"></span></div>
@@ -145,7 +177,7 @@ if (!isPS4) {
     <p class="panel-hint">يرجى الانتظار وعدم إغلاق المتصفح أثناء تنفيذ العملية.</p>
   </section>
 </main>
-<section class="alryes-host-contact" id="alryes96-host-contact" aria-labelledby="alryes-host-contact-title" dir="rtl">
+<section class="alryes-host-contact alryes96-reveal" id="alryes96-host-contact" aria-labelledby="alryes-host-contact-title" dir="rtl">
   <div class="alryes-host-contact-head">
     <span class="alryes-host-contact-eyebrow">ALRYES96 · CONTACT</span>
     <h2 id="alryes-host-contact-title">معلومات التواصل</h2>
@@ -167,7 +199,7 @@ if (!isPS4) {
   </div>
   <p class="alryes-host-contact-note">ALRYES96 · بغداد – البياع – الشرطة الخامسة – السويب · 07717614743</p>
 </section>
-<footer class="site-footer">ALRYES96 · مكتب آلريس للألعاب والأجهزة الإلكترونية<small>مشروع مستقل، مع الحفاظ على نسبة المساهمات الأصلية في ملفات المصدر.</small></footer>
+<footer class="site-footer alryes96-reveal">ALRYES96 · مكتب آلريس للألعاب والأجهزة الإلكترونية<small>مشروع مستقل، مع الحفاظ على نسبة المساهمات الأصلية في ملفات المصدر.</small></footer>
 <script>
 (function(){
   var msg=document.getElementById('msgs');
@@ -187,6 +219,62 @@ if (!isPS4) {
   }
   try{new MutationObserver(update).observe(msg,{subtree:true,childList:true,characterData:true});}catch(e){}
   update();
+})();
+</script>
+<script id="alryes96-elysium-fx-script">
+(function(){
+  "use strict";
+  var canvas=document.getElementById("alryes96-fx");
+  if(!canvas||!canvas.getContext) return;
+  var reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  if(reduced){canvas.style.display="none";return;}
+  var ctx;
+  try{ctx=canvas.getContext("2d");}catch(e){return;}
+  if(!ctx) return;
+  var w=0,h=0,dpr=1,raf=0,last=0,particles=[];
+  for(var i=0;i<26;i++) particles.push({x:Math.random(),y:Math.random(),v:.00035+Math.random()*.00075,s:.7+Math.random()*1.4,a:.18+Math.random()*.28});
+  function resize(){
+    w=window.innerWidth||document.documentElement.clientWidth||1280;
+    h=window.innerHeight||document.documentElement.clientHeight||720;
+    dpr=Math.min(window.devicePixelRatio||1,1.25);
+    canvas.width=Math.max(1,Math.floor(w*dpr));
+    canvas.height=Math.max(1,Math.floor(h*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(t){
+    if(document.hidden){raf=0;return;}
+    if(t-last<32){raf=requestAnimationFrame(draw);return;}
+    last=t;
+    if(!w||w!==(window.innerWidth||w)||h!==(window.innerHeight||h)) resize();
+    ctx.clearRect(0,0,w,h);
+    var horizon=h*.56, rows=13, phase=(t/2400)%1;
+    var glow=ctx.createRadialGradient(w*.5,horizon,2,w*.5,horizon,w*.68);
+    glow.addColorStop(0,"rgba(20,141,255,.10)");glow.addColorStop(1,"rgba(5,9,20,0)");
+    ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+    ctx.lineWidth=1;
+    for(var r=0;r<rows;r++){
+      var p=(r+phase)/rows;
+      var y=horizon+(h-horizon)*p*p;
+      ctx.strokeStyle="rgba(20,141,255,"+(.025+p*.105)+")";
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+    }
+    ctx.strokeStyle="rgba(25,216,255,.075)";
+    for(var c=-12;c<=12;c++){
+      ctx.beginPath();ctx.moveTo(w*.5+c*3,horizon);ctx.lineTo(w*.5+c*(w/13),h);ctx.stroke();
+    }
+    for(var k=0;k<particles.length;k++){
+      var m=particles[k];m.y-=m.v*32;
+      if(m.y<-.02){m.y=1.02;m.x=Math.random();}
+      ctx.fillStyle="rgba(105,210,255,"+m.a+")";
+      ctx.fillRect(m.x*w,m.y*h,m.s,m.s*2.8);
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  function start(){if(!raf){resize();raf=requestAnimationFrame(draw);}}
+  window.addEventListener("resize",resize);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden) start();});
+  start();
 })();
 </script>
 </body>
