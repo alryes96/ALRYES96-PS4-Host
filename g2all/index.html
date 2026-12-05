@@ -132,6 +132,13 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
+        else if (fwNum == 12.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "slopkit/jb_1252.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
         else if (fwNum >= 12.50 && fwNum <= 13.00) {
             var script = document.createElement('script');
             script.type = 'module';

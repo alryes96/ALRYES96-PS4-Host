@@ -1,5 +1,5 @@
 CACHE MANIFEST 
-# ALRYES96 Elysium-style UI effects v1 - refresh cached page and icons
+# ALRYES96 Elysium UI + isolated 12.52 Afterglow route v2 - refresh cached files
 
 CACHE:
 ../img.jpg
@@ -20,6 +20,9 @@ slopkit\core.js
 slopkit\int64.js
 slopkit\jb.js?v=19
 slopkit\jb2.js
+slopkit\jb_1252.js
+slopkit\mem_1252.js
+slopkit\patches\1252.bin
 slopkit\mem.js
 slopkit\ps4_offsets.js
 slopkit\rpc_worker.js
